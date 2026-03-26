@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RLKB FIGHT CLUB | Administration</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 2rem;
+            background: #1a1a1a;
+            border-radius: 15px;
+            border: 1px solid #ff3a00;
+        }
+        .admin-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .admin-header h1 {
+            color: #ff3a00;
+            font-size: 2.5rem;
+        }
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #0a0a0a;
+            border-radius: 10px;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: white;
+        }
+        .login-form button {
+            width: 100%;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: #0a0a0a;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 3px solid #ff3a00;
+        }
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #ff3a00;
+        }
+        .inscriptions-table {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        th {
+            background: #ff3a00;
+            color: white;
+        }
+        tr:hover {
+            background: #2a2a2a;
+        }
+        .logout-btn {
+            background: #ff3a00;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+        .logout-btn:hover {
+            background: #e63500;
+        }
+        .export-btn {
+            background: #28a745;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            margin-right: 1rem;
+        }
+        .export-btn:hover {
+            background: #218838;
+        }
+        .admin-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.jpg" alt="RLKB Logo" class="nav-logo">
+                <span>RLKB FIGHT CLUB</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="inscription.html">Inscription</a></li>
+                <li><a href="admin.html" class="btn-nav active">Admin</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container" id="adminContainer">
+        <div class="admin-header">
+            <h1>🔐 Administration</h1>
+            <p>Gestion des inscriptions RLKB FIGHT CLUB</p>
+        </div>
+
+        <!-- Formulaire de connexion -->
+        <div id="loginPanel" class="login-form">
+            <h2 style="text-align:center; margin-bottom:1rem;">Connexion Admin</h2>
+            <input type="password" id="adminPassword" placeholder="Mot de passe">
+            <button onclick="checkPassword()" class="btn-primary">Se connecter</button>
+            <p style="text-align:center; margin-top:1rem; color:#888;">Mot de passe par défaut : <strong>rlkb123</strong></p>
+        </div>
+
+        <!-- Panneau Admin (caché par défaut) -->
+        <div id="adminPanel" style="display: none;">
+            <div class="admin-actions">
+                <button onclick="logout()" class="logout-btn">🚪 Déconnexion</button>
+                <button onclick="exportData()" class="export-btn">📥 Exporter en CSV</button>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="stats" id="statsContainer"></div>
+
+            <!-- Tableau des inscriptions -->
+            <div class="inscriptions-table">
+                <h3>📋 Liste des inscriptions</h3>
+                <table id="inscriptionsTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Téléphone</th>
+                            <th>Discipline</th>
+                            <th>Formule</th>
+                            <th>Niveau</th>
+                            <th>Newsletter</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inscriptionsBody">
+                        <tr>
+                            <td colspan="8" style="text-align:center;">Aucune inscription pour le moment</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mot de passe admin (à changer)
+        const ADMIN_PASSWORD = "rlkb123";
+
+        // Vérifier le mot de passe
+        function checkPassword() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === ADMIN_PASSWORD) {
+                localStorage.setItem('admin_logged', 'true');
+                showAdminPanel();
+            } else {
+                alert('Mot de passe incorrect');
+            }
+        }
+
+        // Afficher le panneau admin
+        function showAdminPanel() {
+            document.getElementById('loginPanel').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            loadInscriptions();
+        }
+
+        // Déconnexion
+        function logout() {
+            localStorage.removeItem('admin_logged');
+            document.getElementById('loginPanel').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        // Charger les inscriptions
+        function loadInscriptions() {
+            const inscriptions = JSON.parse(localStorage.getItem('rlkb_inscriptions') || '[]');
+            
+            // Mettre à jour les statistiques
+            updateStats(inscriptions);
+            
+            // Remplir le tableau
+            const tbody = document.getElementById('inscriptionsBody');
+            if (inscriptions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">Aucune inscription pour le moment</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = inscriptions.map(ins => `
+                <tr>
+                    <td>${ins.date || new Date(ins.id).toLocaleString()}</td>
+                    <td>${ins.nom}</td>
+                    <td>${ins.email}</td>
+                    <td>${ins.telephone}</td>
+                    <td>${getDisciplineName(ins.discipline)}</td>
+                    <td>${getFormuleName(ins.formule)}</td>
+                    <td>${getNiveauName(ins.niveau)}</td>
+                    <td>${ins.newsletter ? '✅ Oui' : '❌ Non'}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Mettre à jour les statistiques
+        function updateStats(inscriptions) {
+            const statsContainer = document.getElementById('statsContainer');
+            
+            const total = inscriptions.length;
+            const parDiscipline = {
+                kickboxing: inscriptions.filter(i => i.discipline === 'kickboxing').length,
+                boxe: inscriptions.filter(i => i.discipline === 'boxe').length,
+                mma: inscriptions.filter(i => i.discipline === 'mma').length,
+                fitness: inscriptions.filter(i => i.discipline === 'fitness').length
+            };
+            const parFormule = {
+                decouverte: inscriptions.filter(i => i.formule === 'decouverte').length,
+                standard: inscriptions.filter(i => i.formule === 'standard').length,
+                premium: inscriptions.filter(i => i.formule === 'premium').length
+            };
+            
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <h3>${total}</h3>
+                    <p>Total inscriptions</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${parDiscipline.kickboxing}</h3>
+                    <p>Kickboxing</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${parDiscipline.boxe}</h3>
+                    <p>Boxe Anglaise</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${parDiscipline.mma}</h3>
+                    <p>MMA</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${parDiscipline.fitness}</h3>
+                    <p>Fitness</p>
+                </div>
+                <div class="stat-card">
+                    <h3>${parFormule.standard}</h3>
+                    <p>Formule Standard</p>
+                </div>
+            `;
+        }
+
+        // Exporter en CSV
+        function exportData() {
+            const inscriptions = JSON.parse(localStorage.getItem('rlkb_inscriptions') || '[]');
+            if (inscriptions.length === 0) {
+                alert('Aucune inscription à exporter');
+                return;
+            }
+            
+            const headers = ['Date', 'Nom', 'Email', 'Téléphone', 'Discipline', 'Formule', 'Niveau', 'Newsletter'];
+            const rows = inscriptions.map(ins => [
+                ins.date || new Date(ins.id).toLocaleString(),
+                ins.nom,
+                ins.email,
+                ins.telephone,
+                getDisciplineName(ins.discipline),
+                getFormuleName(ins.formule),
+                getNiveauName(ins.niveau),
+                ins.newsletter ? 'Oui' : 'Non'
+            ]);
+            
+            const csvContent = [headers, ...rows].map(row => row.join(';')).join('\n');
+            const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.href = url;
+            link.setAttribute('download', 'inscriptions_rlkb.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // Fonctions de conversion
+        function getDisciplineName(disc) {
+            const disciplines = {
+                'kickboxing': '🥊 Kickboxing',
+                'boxe': '👊 Boxe Anglaise',
+                'mma': '💪 MMA',
+                'fitness': '🏋️ Fitness'
+            };
+            return disciplines[disc] || disc;
+        }
+
+        function getFormuleName(formule) {
+            const formules = {
+                'decouverte': 'Découverte - 29€',
+                'standard': 'Standard - 49€',
+                'premium': 'Premium - 79€'
+            };
+            return formules[formule] || formule;
+        }
+
+        function getNiveauName(niveau) {
+            const niveaux = {
+                'debutant': 'Débutant',
+                'intermediaire': 'Intermédiaire',
+                'avance': 'Avancé',
+                'competition': 'Compétition'
+            };
+            return niveaux[niveau] || niveau;
+        }
+
+        // Vérifier si déjà connecté au chargement
+        if (localStorage.getItem('admin_logged') === 'true') {
+            showAdminPanel();
+        }
+
+        // Menu burger
+        const burger = document.querySelector('.burger');
+        const navLinks = document.querySelector('.nav-links');
+        if (burger) {
+            burger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                burger.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>

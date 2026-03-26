@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RLKB FIGHT CLUB | Inscription - Team Lombardo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.jpg" alt="RLKB Logo" class="nav-logo">
+                <span>RLKB FIGHT CLUB</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="index.html#cours">Cours</a></li>
+                <li><a href="index.html#tarifs">Tarifs</a></li>
+                <li><a href="index.html#horaires">Horaires</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="inscription.html" class="btn-nav active">S'inscrire</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO INSCRIPTION ==================== -->
+    <section class="inscription-hero">
+        <div class="inscription-hero-overlay"></div>
+        <div class="inscription-hero-content">
+            <h1>INSCRIPTION</h1>
+            <p>Rejoins la team RLKB FIGHT CLUB</p>
+        </div>
+    </section>
+
+    <!-- ==================== FORMULAIRE D'INSCRIPTION ==================== -->
+    <section class="inscription-form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2>Crée ton compte</h2>
+                <form id="inscriptionForm">
+                    <div class="form-group">
+                        <label>Nom complet *</label>
+                        <input type="text" id="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone *</label>
+                        <input type="tel" id="telephone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date de naissance *</label>
+                        <input type="date" id="naissance" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Discipline souhaitée *</label>
+                        <select id="discipline" required>
+                            <option value="">Choisis une discipline</option>
+                            <option value="kickboxing">Kickboxing</option>
+                            <option value="boxe">Boxe Anglaise</option>
+                            <option value="mma">MMA</option>
+                            <option value="fitness">Fitness & Musculation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Formule *</label>
+                        <div class="formule-options">
+                            <label class="radio-label">
+                                <input type="radio" name="formule" value="decouverte" required>
+                                <span>Découverte - 29€/mois</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="formule" value="standard">
+                                <span>Standard - 49€/mois</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="formule" value="premium">
+                                <span>Premium - 79€/mois</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Niveau</label>
+                        <select id="niveau">
+                            <option value="debutant">Débutant</option>
+                            <option value="intermediaire">Intermédiaire</option>
+                            <option value="avance">Avancé</option>
+                            <option value="competition">Compétition</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="conditions" required>
+                            <span>J'accepte les <a href="#">conditions générales</a> et la <a href="#">politique de confidentialité</a></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="newsletter">
+                            <span>Je souhaite recevoir la newsletter RLKB</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">S'inscrire maintenant</button>
+                </form>
+                <div id="formMessage" class="form-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/logo.jpg" alt="RLKB Logo" class="footer-logo-img">
+                    <p>RLKB FIGHT CLUB - Team Lombardo</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Mentions légales</a>
+                    <a href="#">CGV</a>
+                    <a href="#">Politique de confidentialité</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2024 RLKB FIGHT CLUB - Tous droits réservés</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
